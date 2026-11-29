@@ -46,7 +46,7 @@ export function PhoneMock() {
   );
 }
 
-// Before/after bar comparison for the 44% APK reduction.
+// Before/after bar comparison for the 44% download-size reduction.
 // Form = magnitude comparison; "after" carries the accent, "before" stays neutral.
 export function ApkChart() {
   const max = 79.1;
@@ -59,7 +59,7 @@ export function ApkChart() {
 
   return (
     <svg className="apk-chart" viewBox="0 0 320 240" role="img"
-      aria-label="APK size reduced from 79.1 megabytes to 44 megabytes, a 44 percent drop">
+      aria-label="App download size reduced from 79.1 megabytes to 44 megabytes, a 44 percent drop">
       {/* baseline */}
       <line x1="30" y1={baseY} x2="290" y2={baseY} stroke="var(--ink)" strokeWidth="3" />
 

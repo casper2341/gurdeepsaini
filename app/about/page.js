@@ -5,15 +5,15 @@ import { ArrowIcon } from '@/components/icons';
 import { profile, skills, education, stats } from '@/data/profile';
 
 const highlights = [
-  'Android developer building scalable fintech apps with Jetpack Compose, MVVM/MVI and Clean Architecture.',
-  'Comfortable across Kotlin Multiplatform, dependency injection and performance work — with a habit of tying it back to business metrics.',
-  'Focused on production-grade features that stay reliable, maintainable and compliant.',
+  'SDE-2 on the mobile team at MoneyView — shipping Android and, through Kotlin Multiplatform, iOS for a fintech app with 10M+ users.',
+  "At home in Jetpack Compose, MVVM/MVI, server-driven UI and KMP — and in the performance work that cut the app's download size 44%.",
+  'Compliance-minded: RBI rules made backend- and Remote Config-driven, consent flows behind feature flags, and a Room migration with zero data issues.',
 ];
 
 export const metadata = {
   title: 'About',
   description:
-    'About Gurdeep Saini — an Android developer building scalable fintech apps with Jetpack Compose, MVVM/MVI, Clean Architecture and Kotlin Multiplatform.',
+    'About Gurdeep Saini — SDE-2 (Mobile) at MoneyView, building fintech apps for Android and iOS with Jetpack Compose, MVVM/MVI, server-driven UI and Kotlin Multiplatform.',
   alternates: { canonical: '/about' },
 };
 
@@ -27,8 +27,8 @@ export default function AboutPage() {
           Android engineer who sweats the <span className="pow">details</span>.
         </Reveal>
         <Reveal as="p" className="page-lead" delay={120}>
-          I&apos;m {profile.name.split(' ')[0]} — an Android developer at {profile.company} in {profile.location}, working where mobile
-          engineering meets fintech product delivery.
+          I&apos;m {profile.name.split(' ')[0]} — {profile.level} on the mobile team at {profile.company} in {profile.location}, working
+          where Android, iOS and fintech product delivery meet.
         </Reveal>
       </section>
 

@@ -18,8 +18,8 @@ export default function Home() {
             {/* The role sits inside the h1 so the page's main heading says what a recruiter searched
                 for, not only the name. The aria-label gives it one stable spoken name; the
                 typewriter line under it is aria-hidden. */}
-            <h1 className="hero-heading" aria-label={`${profile.name}, ${profile.role} at ${profile.company}`}>
-              <span className="eyebrow">{profile.role} · {profile.company}</span>
+            <h1 className="hero-heading" aria-label={`${profile.name}, ${profile.role}, ${profile.level} at ${profile.company}`}>
+              <span className="eyebrow">{profile.role} · {profile.level} · {profile.company}</span>
               <TypewriterText />
             </h1>
             <p className="hero-intro">{profile.tagline}</p>
@@ -56,9 +56,9 @@ export default function Home() {
         </Reveal>
         <div className="stats-layout">
           <Reveal className="chart-card">
-            <span className="panel-kicker">APK size</span>
+            <span className="panel-kicker">Download size</span>
             <ApkChart />
-            <p className="chart-caption">Shrunk the app 44% with R8, vector drawables &amp; an App Bundle migration.</p>
+            <p className="chart-caption">Cut the download 44% by tuning R8, moving to vector drawables &amp; App Bundles.</p>
           </Reveal>
           <div className="stat-grid stat-grid-compact">
             {stats.map((stat, i) => (

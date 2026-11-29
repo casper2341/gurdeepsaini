@@ -5,7 +5,7 @@ import { education, profile, siteUrl, yearsOfExperience } from '@/data/profile';
 
 const city = profile.location.split(',')[0];
 
-const description = `${profile.name} — ${profile.role} at ${profile.company} in ${city}, with ${yearsOfExperience}+ years building production fintech apps in Kotlin, Jetpack Compose, Kotlin Multiplatform and Clean Architecture.`;
+const description = `${profile.name} — ${profile.role}, ${profile.title} at ${profile.company} in ${city}. ${yearsOfExperience}+ years building fintech apps for 10M+ users with Kotlin, Jetpack Compose and Kotlin Multiplatform.`;
 
 // Search Console's HTML-tag verification. The token isn't secret — it's printed in every page's
 // <head> — but it's per-property, so it's read from the environment rather than committed. Unset,
@@ -86,7 +86,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: profile.name,
-  jobTitle: profile.role,
+  jobTitle: profile.title,
   url: siteUrl,
   email: `mailto:${profile.email}`,
   image: `${siteUrl}/icon.svg`,
@@ -107,7 +107,7 @@ const jsonLd = {
     '@type': 'Occupation',
     name: profile.role,
     occupationLocation: { '@type': 'City', name: city },
-    skills: 'Kotlin, Jetpack Compose, Kotlin Multiplatform, Coroutines, Flows, Hilt, Room, Firebase, MVVM, Clean Architecture',
+    skills: 'Kotlin, Jetpack Compose, Kotlin Multiplatform, Server-Driven UI, Coroutines, Flow, Hilt, Koin, Ktor, Room, WorkManager, MVVM, MVI, Clean Architecture',
   },
   sameAs: [profile.github, profile.linkedin],
   knowsAbout: [
@@ -120,6 +120,8 @@ const jsonLd = {
     'Room',
     'Firebase',
     'Clean Architecture',
+    'Server-Driven UI',
+    'iOS Development',
     'Fintech',
   ],
 };

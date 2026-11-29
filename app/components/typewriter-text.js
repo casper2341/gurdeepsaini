@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { typewriterPhrases as PHRASES } from '@/data/profile';
 
 // The animated line inside the home page's <h1>. The h1 itself lives in app/page.js, so it can carry
-// the role ("Android Developer · MoneyView") as real heading text alongside this line. Three things
+// the role ("Android Developer · SDE-2 · MoneyView") as real heading text alongside this line. Three things
 // about it are deliberate:
 //
 // 1. `displayText` starts at the FIRST PHRASE, not ''. Starting empty meant the prerendered HTML

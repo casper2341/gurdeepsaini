@@ -1,4 +1,6 @@
-// Single source of truth for site content — pulled from Gurdeep's resume.
+// Single source of truth for site content — pulled from Gurdeep's resume (the Nov 2026 mobile
+// resume, the same PDF the site serves). When the resume changes, change this file with it: the
+// numbers here should never disagree with the PDF a recruiter downloads from the same page.
 
 // Canonical production URL. Override with NEXT_PUBLIC_SITE_URL at build time.
 export const siteUrl = (
@@ -12,16 +14,21 @@ export const siteUrl = (
 // lastmod: stamping every URL with the build time told crawlers the field carries no information.
 // Bump it by hand when you rewrite a page; leaving it stale is better than a date that lies upward.
 export const routes = [
-  { href: '/', label: 'Home', updated: '2026-11-27', changeFrequency: 'monthly', priority: 1 },
-  { href: '/about', label: 'About', updated: '2026-09-19', changeFrequency: 'yearly', priority: 0.8 },
-  { href: '/experience', label: 'Experience', updated: '2026-11-27', changeFrequency: 'yearly', priority: 0.8 },
+  { href: '/', label: 'Home', updated: '2026-11-29', changeFrequency: 'monthly', priority: 1 },
+  { href: '/about', label: 'About', updated: '2026-11-29', changeFrequency: 'yearly', priority: 0.8 },
+  { href: '/experience', label: 'Experience', updated: '2026-11-29', changeFrequency: 'yearly', priority: 0.8 },
   { href: '/projects', label: 'Projects', updated: '2026-11-27', changeFrequency: 'yearly', priority: 0.8 },
   { href: '/contact', label: 'Contact', updated: '2026-09-19', changeFrequency: 'yearly', priority: 0.8 },
 ];
 
 export const profile = {
   name: 'Gurdeep Saini',
+  // `role` is the headline — the words a recruiter types into a search box — so it stays "Android
+  // Developer" even though the job now spans iOS too. `title` and `level` are the actual job title;
+  // they sit beside the role in the h1, and `title` is the JSON-LD jobTitle.
   role: 'Android Developer',
+  title: 'SDE-2, Mobile (Android & iOS)',
+  level: 'SDE-2',
   company: 'MoneyView',
   location: 'Bengaluru, India',
   email: 'codegurdeep@gmail.com',
@@ -33,7 +40,7 @@ export const profile = {
   // The filename is what lands in a recruiter's Downloads folder next to forty other resume.pdf's.
   // The old /resume.pdf 308s here (next.config.mjs), so links already out in the world still work.
   resume: '/Gurdeep-Saini-Android-Developer-Resume.pdf',
-  tagline: 'I ship production Android for fintech — Kotlin, Compose, and the kind of details users never notice but always feel.',
+  tagline: 'I ship production Android — and iOS, through Kotlin Multiplatform — for a fintech app with 10M+ users, sweating the details users never notice but always feel.',
   // The hero's last fact chip. Say what you're open to, plainly — a recruiter skimming for 30
   // seconds won't scroll to the contact page to find out.
   availability: 'Open to Android roles',
@@ -42,16 +49,17 @@ export const profile = {
 export const typewriterPhrases = [
   "I'm Gurdeep Saini",
   'I build Android apps',
+  'I ship iOS with KMP',
   'I ship fintech at scale',
   'I read fiction for fun',
 ];
 
-// Headline numbers — the "wow" panel, Apple-style.
+// Headline numbers — the "wow" panel, Apple-style. stats[0] is also the share card's badge.
 export const stats = [
-  { value: '44%', label: 'Smaller APK', detail: '79.1MB → 44MB via R8, vector drawables & AAB' },
-  { value: '₹400Cr+', label: 'Loans disbursed', detail: 'Through loan products I helped build' },
-  { value: '2 lines', label: 'To integrate', detail: 'A reusable feedback component across 5+ flows' },
-  { value: '10+', label: 'Tables to Room', detail: 'Migrated ORM tables with Coroutines & Flows' },
+  { value: '44%', label: 'Smaller download', detail: '79.1 MB → 44 MB via R8, vector drawables & App Bundles' },
+  { value: '₹400Cr+', label: 'Loans disbursed', detail: '~US$45M through Compose loan journeys I built' },
+  { value: '10M+', label: 'Users', detail: 'On MoneyView, which I ship on Android and iOS' },
+  { value: '0', label: 'Data issues', detail: 'Moving 6+ tables from a legacy SQLite ORM to Room' },
 ];
 
 // "What I build" comic panels for the home page.
@@ -59,62 +67,86 @@ export const panels = [
   {
     kicker: 'Performance',
     title: 'Made the app 44% lighter',
-    body: 'Cut the APK from 79.1MB to 44MB with ProGuard/R8, vector drawables and an App Bundle migration — lifting Play Store ranking and install rates.',
-    tag: 'R8 · AAB · Vectors',
+    body: 'Cut the download from 79.1 MB to 44 MB by tuning R8/ProGuard rules, converting raster assets to vector drawables and moving to App Bundles — and brought the ANR rate down by taking blocking work off the main thread.',
+    tag: 'R8 · AAB · ANRs',
   },
   {
-    kicker: 'Architecture',
-    title: 'A referral engine that scales',
-    body: 'Architected a multi-product referral system on an SDUI framework with Compose, Retrofit, Hilt and AppsFlyer — so campaigns roll out fast and stay compliant.',
-    tag: 'SDUI · Compose · Hilt',
+    kicker: 'Server-driven UI',
+    title: 'Screens that change without a release',
+    body: 'Built the Android client of an SDUI platform that took referrals from personal loans to 3+ products, then moved the loan plan selector — the core screen of the funnel — from a PWA to native SDUI on iOS.',
+    tag: 'SDUI · Compose · KMP',
   },
   {
     kicker: 'Cross-platform',
     title: 'One codebase, two platforms',
-    body: 'Led a Kotlin Multiplatform migration sharing business logic across Android and iOS, with Koin for DI and Ktor as a unified API layer.',
+    body: 'Moved screens, including KYC flows, into shared Kotlin Multiplatform modules with Koin and a unified Ktor API layer — and now ship features on both Android and iOS.',
     tag: 'KMP · Koin · Ktor',
   },
   {
     kicker: 'Craft',
-    title: 'Offline-first, backward-compatible',
-    body: 'Built Add/Edit Accounts on Material 3 with Room for offline persistence, and permission-free PDF downloads via WorkManager, safe back to Android 9.',
-    tag: 'Room · Material 3 · WorkManager',
+    title: 'Details that hold up',
+    body: 'Permission-free statement downloads with a version-split path around a DownloadManager issue below Android 10, offline-capable accounts on Room with Ktor sync, and a Room migration with zero data issues.',
+    tag: 'WorkManager · Room · Ktor',
   },
 ];
 
+// The resume's skill groups, plus the Firebase services the GitHub projects prove (Auth, Firestore,
+// Realtime Database) — the site has room the one-page resume doesn't.
 export const skills = [
   { group: 'Languages', items: ['Kotlin', 'Java'] },
-  { group: 'Architecture', items: ['MVVM', 'MVI', 'MVP', 'Clean Architecture'] },
-  { group: 'Jetpack', items: ['Compose', 'Coroutines', 'Flows', 'Room', 'WorkManager', 'Navigation', 'ViewModel', 'LiveData'] },
-  { group: 'DI', items: ['Hilt', 'Dagger', 'Koin'] },
-  { group: 'Networking', items: ['Retrofit', 'Ktor', 'OkHttp', 'RESTful APIs'] },
-  { group: 'Firebase', items: ['Auth', 'Firestore', 'Realtime Database', 'Storage', 'Remote Config', 'Analytics', 'Crashlytics', 'FCM'] },
-  { group: 'Cross-platform', items: ['Kotlin Multiplatform'] },
-  { group: 'UI & Design', items: ['Material 3', 'Lottie', 'Glide', 'Custom Views', 'XML'] },
-  { group: 'Tools & DevOps', items: ['Android Studio', 'Gradle', 'ProGuard/R8', 'Git', 'CI/CD', 'Play Store'] },
+  { group: 'Android', items: ['Jetpack Compose', 'Coroutines & Flow', 'RxJava', 'Room', 'WorkManager', 'ViewModel', 'XML Views', 'Material 3'] },
+  { group: 'Architecture & DI', items: ['MVVM', 'MVI', 'Clean Architecture', 'Server-Driven UI', 'Hilt', 'Dagger', 'Koin'] },
+  { group: 'Multiplatform & Networking', items: ['Kotlin Multiplatform', 'Ktor', 'Retrofit', 'OkHttp'] },
+  { group: 'Build & Quality', items: ['R8/ProGuard', 'Android App Bundles', 'Gradle', 'Git', 'CI/CD', 'SonarQube'] },
+  { group: 'Firebase & Analytics', items: ['Crashlytics', 'Remote Config', 'FCM', 'Auth', 'Firestore', 'Realtime Database', 'Mixpanel', 'AppsFlyer'] },
 ];
 
+// Newest first. Both roles are at MoneyView, so the company blurb and the Play Store link sit on the
+// current one only.
 export const experience = [
   {
-    role: 'Android Developer',
+    role: 'SDE-2, Mobile (Android & iOS)',
     company: 'MoneyView',
-    period: 'Feb 2023 — Present',
-    start: '2023-02', // YYYY-MM; feeds yearsOfExperience below
+    about: 'Fintech platform — loans, UPI, digital gold, FDs — with 10M+ users',
+    period: 'Apr 2026 — Present',
+    start: '2026-04', // YYYY-MM; feeds yearsOfExperience below
     location: 'Bengaluru, India',
     impact: [
-      'Reduced APK size 44% (79.1MB → 44MB) with ProGuard/R8, vector drawables and AAB migration, improving Play Store ranking and downloads.',
-      'Architected a scalable multi-product referral system using an SDUI framework, Compose, Retrofit, Hilt and AppsFlyer — accelerating campaign rollout with fintech compliance.',
-      'Built loan products with Compose, Kotlin, MVVM and Firebase contributing to ₹400+ Cr in loan disbursals.',
-      'Engineered a reusable feedback component with generic REST APIs, cutting integration to ~2 lines across 5+ flows.',
-      'Migrated 10+ ORM tables to Room with Coroutines/Flows, a Repository pattern and indexing for faster queries.',
-      'Led a Kotlin Multiplatform migration sharing business logic across Android/iOS using Koin and Ktor.',
+      'Migrated the loan plan selector — the core screen of the loan funnel — from a PWA to a native SDUI screen on iOS, using Kotlin Multiplatform and the in-house KMP SDUI client, across 3 loan journeys.',
+      'Shipped disability consent across 4 loan journeys and multi-employer verification, both behind feature flags, defining the app–backend API contracts; guided a teammate through the Top-up and Repeat rollout.',
+      'Built a reusable consent component in Jetpack Compose for the in-house design system, first used in Top-up income consent with variant-based fields and user-level control.',
+      'Delivered vernacular loan agreements on Android and iOS, rewriting the agreement PDF viewer from XML Views to Compose.',
+      'Added plan-selector render-time tracking and post-disbursal event logging to investigate an applied-to-submit funnel drop and post-closure payment alerts.',
+      'Moved referral eligibility from new-to-app to new-to-product across all entry points on Android and iOS.',
     ],
-    stack: ['Kotlin', 'Compose', 'KMP', 'Hilt', 'Room', 'Ktor'],
+    stack: ['Kotlin', 'KMP', 'SDUI', 'Compose', 'iOS'],
     // The shipped app is the strongest proof on the page — a recruiter can install what you built.
     app: {
       label: 'See the app on Google Play',
       href: 'https://play.google.com/store/apps/details?id=com.whizdm.moneyview.loans',
     },
+  },
+  {
+    role: 'SDE-1, Mobile (Android, KMP)',
+    company: 'MoneyView',
+    period: 'Feb 2023 — Mar 2026',
+    start: '2023-02',
+    location: 'Bengaluru, India',
+    impact: [
+      'Built Compose (MVVM, MVI) loan journeys that processed ₹400+ Cr (~US$45M) in disbursals.',
+      'Cut app download size by 44% (79.1 MB → 44 MB) by tuning R8/ProGuard rules, converting raster assets to vector drawables and migrating to Android App Bundles.',
+      'Migrated 6+ tables from a legacy SQLite ORM to Room with coroutine/Flow DAOs, a repository layer, indexes and versioned migrations — updating every call site with 0 data issues.',
+      'Extended referrals from personal loans to 3+ products by building the Android client of a server-driven UI platform (Compose, Retrofit, Hilt, AppsFlyer attribution) and designing its API contracts; an SDUI countdown component lets campaigns change without app releases.',
+      'Built an in-house analytics module from scratch (API client, Hilt DI, app-open event); its rollout exposed a latent Android ≤9 crash in a header plugin shared by all API clients, traced to a Kotlin library.',
+      'Built permission-free loan-statement downloads from 3 entry points on a two-step async API (generate → fetch via WorkManager), with a version-split path: DownloadManager on Android 10+ and a custom stream writer below Android 10 to work around a DownloadManager issue.',
+      'Migrated multiple screens, including KYC flows, into shared Kotlin Multiplatform modules with Koin DI and a unified Ktor API layer, removing duplicate platform-specific logic.',
+      'Launched business loans for repeat and return borrowers and a micro-finance flow (income under ₹25K/month) by extending shared application screens across 4 loan journeys with conditional screens and form logic.',
+      'Built offline-capable account management (add, edit, delete) for the Personal Finance Manager: 4 Compose screens with Room persistence and Ktor sync.',
+      "Reduced the app's ANR rate by tracing ANRs through Crashlytics and removing main-thread blocking work.",
+      'Built a compliance-driven foreclosure cool-off flow in MVI, and made RBI rules (address documents, consent text, name validation) backend- and Remote Config-driven so they change without app releases.',
+      'Resolved 80+ SonarQube reliability issues, unit-tested 3 ViewModels, built a generic feedback bottom sheet and API (2–3 line integration) and fixed device-specific crashes.',
+    ],
+    stack: ['Kotlin', 'Compose', 'KMP', 'Hilt', 'Room', 'Ktor', 'WorkManager'],
   },
 ];
 
@@ -127,7 +159,7 @@ export const yearsOfExperience = Math.floor((Date.now() - careerStart) / YEAR_MS
 
 export const education = {
   school: 'Vellore Institute of Technology, Bhopal',
-  degree: 'B.Tech, Computer Science Engineering',
+  degree: 'B.Tech, Computer Science and Engineering',
   detail: 'CGPA 8.3 / 10.0',
   period: 'July 2019 — June 2023',
 };

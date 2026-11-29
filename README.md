@@ -256,8 +256,8 @@ node scripts/build-india-map.mjs
 
 ## Contact
 
-**Gurdeep Saini** — Android Developer at MoneyView, Bengaluru.
-Kotlin · Jetpack Compose · Kotlin Multiplatform · Clean Architecture.
+**Gurdeep Saini** — SDE-2, Mobile (Android & iOS) at MoneyView, Bengaluru.
+Kotlin · Jetpack Compose · Kotlin Multiplatform · Server-Driven UI.
 
 [Website](https://www.gurdeepsaini.com) · [GitHub](https://github.com/casper2341) ·
 [LinkedIn](https://www.linkedin.com/in/gurdeep-saini-349a2227b/) · [Email](mailto:codegurdeep@gmail.com)

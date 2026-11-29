@@ -711,6 +711,9 @@ p { line-height: 1.6; }
 .writeup p { line-height: 1.6; }
 .writeup-cta { justify-content: flex-start; margin-top: 1.6rem; }
 
+/* one line about the company under an experience entry's name */
+.timeline-about { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.92rem; }
+
 /* the "see the app" link under an experience entry — the card CTA's look, as a real link */
 .timeline-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 

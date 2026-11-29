@@ -10,7 +10,7 @@ export const contentType = 'image/png';
 const { paper, ink, inkSoft, pop, pop3 } = comic;
 
 export default function Image() {
-  const headline = stats[0]; // "44% Smaller APK"
+  const headline = stats[0]; // "44% Smaller download"
 
   return new ImageResponse(
     (

@@ -7,7 +7,7 @@ import { experience } from '@/data/profile';
 export const metadata = {
   title: 'Experience',
   description:
-    "Gurdeep Saini's experience as an Android Developer at MoneyView — shipping production fintech features with Kotlin, Compose, KMP and measurable business impact.",
+    "Gurdeep Saini's experience at MoneyView — SDE-2 on Android and iOS, and before that SDE-1 on Android and KMP — shipping fintech features for 10M+ users with Kotlin, Compose, KMP and measurable business impact.",
   alternates: { canonical: '/experience' },
 };
 
@@ -35,6 +35,7 @@ export default function ExperiencePage() {
                   <div>
                     <h3>{item.role}</h3>
                     <p className="timeline-company">{item.company} · {item.location}</p>
+                    {item.about && <p className="timeline-about">{item.about}</p>}
                   </div>
                   <span className="timeline-period">{item.period}</span>
                 </div>

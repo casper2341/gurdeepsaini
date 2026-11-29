@@ -128,7 +128,7 @@ export default async function ProjectPage({ params }) {
           <p className="eyebrow">Hiring for Android?</p>
           <h2>I do this at work, too.</h2>
           <p className="cta-body">
-            {profile.role} at {profile.company} — production Kotlin and Compose for a fintech app.
+            {profile.title} at {profile.company} — Kotlin, Compose and KMP for a fintech app with 10M+ users.
           </p>
           <div className="hero-cta">
             <Link href="/experience" className="button">See my experience <ArrowIcon /></Link>
