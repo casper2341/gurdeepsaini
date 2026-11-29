@@ -51,6 +51,18 @@ const nextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
+
+  // The resume was renamed so a downloaded copy carries a name; the old URL is on LinkedIn,
+  // in emails and in old copies of the PDF itself, so it keeps working.
+  async redirects() {
+    return [
+      {
+        source: '/resume.pdf',
+        destination: '/Gurdeep-Saini-Android-Developer-Resume.pdf',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

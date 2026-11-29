@@ -1,8 +1,11 @@
 import Link from 'next/link';
 import PortfolioShell from '@/components/portfolio-shell';
 import Reveal from '@/components/reveal';
-import { ArrowIcon, ExternalIcon } from '@/components/icons';
-import { projects } from '@/data/profile';
+import ProjectCard from '@/components/project-card';
+import { ArrowIcon } from '@/components/icons';
+import { featuredProjects, projects } from '@/data/profile';
+
+const experiments = projects.filter((project) => !project.featured);
 
 export const metadata = {
   title: 'Projects',
@@ -26,27 +29,27 @@ export default function ProjectsPage() {
       </section>
 
       <section className="section">
+        <Reveal as="p" className="section-kicker">Featured</Reveal>
+        <Reveal as="h2" className="section-title" delay={60}>
+          The ones I&apos;d walk you through.
+        </Reveal>
+        <div className="project-grid">
+          {featuredProjects.map((project, i) => (
+            <ProjectCard key={project.title} project={project} delay={i * 90} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <Reveal as="p" className="section-kicker">More experiments</Reveal>
+        <Reveal as="h2" className="section-title" delay={60}>
+          Proofs of concept, small apps and early builds.
+        </Reveal>
         <div className="project-grid wide">
-          {projects.map((project, i) => (
-            <Reveal
-              key={project.title}
-              as="a"
-              href={project.href}
-              target="_blank"
-              rel="noreferrer"
-              className="project-card"
-              delay={i * 90}
-            >
-              <span className="project-external" aria-hidden="true"><ExternalIcon /></span>
-              <h3>{project.title}</h3>
-              <p>{project.blurb}</p>
-              <div className="chip-row">
-                {project.stack.map((tech) => (
-                  <span key={tech} className="chip">{tech}</span>
-                ))}
-              </div>
-              <span className="project-cta">View on GitHub <ArrowIcon /></span>
-            </Reveal>
+          {/* stagger by column, not by position: index × 90ms gave the last card ~2s of delay
+              after it had already scrolled into view */}
+          {experiments.map((project, i) => (
+            <ProjectCard key={project.title} project={project} delay={(i % 3) * 90} />
           ))}
         </div>
       </section>

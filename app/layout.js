@@ -1,17 +1,27 @@
 import './globals.css';
 import JsonLd from '@/components/json-ld';
 import { comic, comicDark } from '@/data/theme';
-import { profile, siteUrl } from '@/data/profile';
+import { education, profile, siteUrl, yearsOfExperience } from '@/data/profile';
 
-const description =
-  'Gurdeep Saini is an Android Developer at MoneyView in Bengaluru, building production fintech apps with Kotlin, Jetpack Compose, Kotlin Multiplatform and Clean Architecture.';
+const city = profile.location.split(',')[0];
+
+const description = `${profile.name} — ${profile.role} at ${profile.company} in ${city}, with ${yearsOfExperience}+ years building production fintech apps in Kotlin, Jetpack Compose, Kotlin Multiplatform and Clean Architecture.`;
+
+// Search Console's HTML-tag verification. The token isn't secret — it's printed in every page's
+// <head> — but it's per-property, so it's read from the environment rather than committed. Unset,
+// no tag renders. (A Domain property verified by DNS TXT record needs none of this.)
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} — ${profile.role}`,
+    // The home page's <title> is the line Google shows for a name search, and the one most likely to
+    // match a recruiter's query — so it carries the role, the city and the stack. ~60 characters
+    // before Google truncates. Other pages use the short template.
+    default: `${profile.name} — ${profile.role}, ${city} · Kotlin & Compose`,
     template: `%s — ${profile.name}`,
   },
+  ...(googleVerification && { verification: { google: googleVerification } }),
   description,
   keywords: [
     'Gurdeep Saini',
@@ -86,8 +96,18 @@ const jsonLd = {
   },
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Bengaluru',
+    addressLocality: city,
     addressCountry: 'IN',
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: education.school,
+  },
+  hasOccupation: {
+    '@type': 'Occupation',
+    name: profile.role,
+    occupationLocation: { '@type': 'City', name: city },
+    skills: 'Kotlin, Jetpack Compose, Kotlin Multiplatform, Coroutines, Flows, Hilt, Room, Firebase, MVVM, Clean Architecture',
   },
   sameAs: [profile.github, profile.linkedin],
   knowsAbout: [
@@ -95,6 +115,10 @@ const jsonLd = {
     'Kotlin',
     'Jetpack Compose',
     'Kotlin Multiplatform',
+    'Kotlin Coroutines',
+    'Hilt',
+    'Room',
+    'Firebase',
     'Clean Architecture',
     'Fintech',
   ],

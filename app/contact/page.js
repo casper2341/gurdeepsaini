@@ -17,7 +17,7 @@ const channels = [
   },
   { label: 'GitHub', value: 'casper2341', href: profile.github, Icon: GithubIcon },
   { label: 'LinkedIn', value: 'gurdeep-saini', href: profile.linkedin, Icon: LinkedinIcon },
-  { label: 'Resume', value: 'Download PDF', href: '/resume.pdf', Icon: ResumeIcon },
+  { label: 'Resume', value: 'Download PDF', href: profile.resume, Icon: ResumeIcon },
 ];
 
 export const metadata = {

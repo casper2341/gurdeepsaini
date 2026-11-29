@@ -4,7 +4,8 @@ import TypewriterText from '@/components/typewriter-text';
 import Reveal from '@/components/reveal';
 import { ArrowDownIcon, ArrowIcon } from '@/components/icons';
 import { ApkChart, PhoneMock } from '@/components/illustrations';
-import { profile, stats, panels, projects } from '@/data/profile';
+import ProjectCard from '@/components/project-card';
+import { profile, stats, panels, featuredProjects, yearsOfExperience } from '@/data/profile';
 
 export default function Home() {
   return (
@@ -14,9 +15,20 @@ export default function Home() {
         <div className="halftone" aria-hidden="true" />
         <div className="hero-inner hero-split">
           <div className="hero-copy">
-            <p className="eyebrow">Android Developer · {profile.company}</p>
-            <TypewriterText />
+            {/* The role sits inside the h1 so the page's main heading says what a recruiter searched
+                for, not only the name. The aria-label gives it one stable spoken name; the
+                typewriter line under it is aria-hidden. */}
+            <h1 className="hero-heading" aria-label={`${profile.name}, ${profile.role} at ${profile.company}`}>
+              <span className="eyebrow">{profile.role} · {profile.company}</span>
+              <TypewriterText />
+            </h1>
             <p className="hero-intro">{profile.tagline}</p>
+            <ul className="chip-row hero-facts">
+              <li className="chip">{yearsOfExperience}+ years in Android</li>
+              <li className="chip">Kotlin · Compose · KMP</li>
+              <li className="chip">{profile.location}</li>
+              <li className="chip chip-open">{profile.availability}</li>
+            </ul>
             <div className="hero-cta">
               <Link href="/projects" className="button">
                 See my work <ArrowIcon />
@@ -85,25 +97,8 @@ export default function Home() {
           A few things I&apos;ve <span className="pow">built</span>.
         </Reveal>
         <div className="project-grid">
-          {projects.map((project, i) => (
-            <Reveal
-              key={project.title}
-              as="a"
-              href={project.href}
-              target="_blank"
-              rel="noreferrer"
-              className="project-card"
-              delay={i * 90}
-            >
-              <h3>{project.title}</h3>
-              <p>{project.blurb}</p>
-              <div className="chip-row">
-                {project.stack.map((tech) => (
-                  <span key={tech} className="chip">{tech}</span>
-                ))}
-              </div>
-              <span className="project-cta">View on GitHub <ArrowIcon /></span>
-            </Reveal>
+          {featuredProjects.map((project, i) => (
+            <ProjectCard key={project.title} project={project} delay={i * 90} />
           ))}
         </div>
         <Reveal className="section-footer-link" delay={120}>
@@ -123,7 +118,7 @@ export default function Home() {
           </p>
           <div className="hero-cta">
             <a href={`mailto:${profile.email}`} className="button">Email me</a>
-            <a href="/resume.pdf" target="_blank" rel="noreferrer" className="button ghost-button">Resume</a>
+            <a href={profile.resume} target="_blank" rel="noreferrer" className="button ghost-button">Resume</a>
           </div>
         </Reveal>
       </section>

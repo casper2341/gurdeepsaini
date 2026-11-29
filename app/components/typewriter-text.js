@@ -3,15 +3,16 @@
 import { useEffect, useState } from 'react';
 import { typewriterPhrases as PHRASES } from '@/data/profile';
 
-// The home page's <h1>. Three things about it are deliberate:
+// The animated line inside the home page's <h1>. The h1 itself lives in app/page.js, so it can carry
+// the role ("Android Developer · MoneyView") as real heading text alongside this line. Three things
+// about it are deliberate:
 //
-// 1. `displayText` starts at the FIRST PHRASE, not ''. This heading is the h1 of the site's most
-//    important page, and starting empty meant the prerendered HTML shipped `<h1></h1>` — nothing
-//    for a crawler that doesn't run JS, and nothing for the ~1s before hydration.
-// 2. The accessible name is a fixed aria-label and the animated span is aria-hidden. It used to
-//    carry aria-live="polite" over text that changes every 45–75ms, which queued an announcement
-//    per keystroke and left the main heading with no stable name. aria-label rather than a
-//    visually-hidden twin, so the phrase appears in the markup once rather than twice.
+// 1. `displayText` starts at the FIRST PHRASE, not ''. Starting empty meant the prerendered HTML
+//    shipped an empty headline — nothing for a crawler that doesn't run JS, and nothing for the ~1s
+//    before hydration.
+// 2. It's aria-hidden, and the h1 carries a fixed aria-label instead. It used to carry
+//    aria-live="polite" over text that changes every 45–75ms, which queued an announcement per
+//    keystroke and left the main heading with no stable name.
 // 3. The animation is JS, so the CSS prefers-reduced-motion block can't reach it — the effect has
 //    to opt out itself, which leaves the first phrase on screen as a static headline.
 export default function TypewriterText() {
@@ -47,11 +48,9 @@ export default function TypewriterText() {
   }, [displayText, isDeleting, phraseIndex]);
 
   return (
-    <h1 className="typewriter-headline" aria-label={PHRASES[0]}>
-      <span className="typewriter-text" aria-hidden="true">
-        {displayText}
-      </span>
-      <span className="typewriter-cursor" aria-hidden="true" />
-    </h1>
+    <span className="typewriter-headline" aria-hidden="true">
+      <span className="typewriter-text">{displayText}</span>
+      <span className="typewriter-cursor" />
+    </span>
   );
 }

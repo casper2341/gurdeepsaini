@@ -51,7 +51,7 @@ export default function PortfolioShell({ children }) {
           </a>
           <SoundToggle />
           <ThemeToggle />
-          <a className="button small-button resume-link" href="/resume.pdf" target="_blank" rel="noreferrer">
+          <a className="button small-button resume-link" href={profile.resume} target="_blank" rel="noreferrer">
             <ResumeIcon />
             <span>Resume</span>
           </a>

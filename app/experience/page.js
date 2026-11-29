@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import PortfolioShell from '@/components/portfolio-shell';
 import Reveal from '@/components/reveal';
-import { ArrowIcon } from '@/components/icons';
+import { ArrowIcon, ExternalIcon } from '@/components/icons';
 import { experience } from '@/data/profile';
 
 export const metadata = {
@@ -48,6 +48,11 @@ export default function ExperiencePage() {
                     <span key={tag} className="chip">{tag}</span>
                   ))}
                 </div>
+                {item.app && (
+                  <a href={item.app.href} target="_blank" rel="noreferrer" className="project-cta timeline-link">
+                    {item.app.label} <ExternalIcon />
+                  </a>
+                )}
               </div>
             </Reveal>
           ))}
