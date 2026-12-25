@@ -1,11 +1,8 @@
 // Single source of truth for travel.gurdeepsaini.com — the map, city pages,
 // sitemap and OG images all read from here. Adding a city = appending one object.
-import { profile } from '@/data/profile';
+import { profile, travelUrl } from '@/data/profile';
 
-// Canonical travel URL. Override with NEXT_PUBLIC_TRAVEL_URL at build time.
-export const travelUrl = (
-  process.env.NEXT_PUBLIC_TRAVEL_URL || 'https://travel.gurdeepsaini.com'
-).replace(/\/$/, '');
+export { travelUrl };
 
 export const travelSiteName = 'Gurdeep Saini · Travels';
 

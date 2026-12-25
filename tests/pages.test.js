@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { jsonLdIn, params, renderHtml } from './helpers';
 import Home from '@/page';
+import NotFound, { metadata as notFoundMetadata } from '@/not-found';
 import About, { metadata as aboutMetadata } from '@/about/page';
 import Contact, { metadata as contactMetadata } from '@/contact/page';
 import Experience, { metadata as experienceMetadata } from '@/experience/page';
@@ -70,6 +71,24 @@ describe.each([
     }
     for (const entry of jsonLdIn(document)) expect(entry['@context']).toBe('https://schema.org');
   });
+});
+
+it.each(portfolioPages)('%s links to the travel site from the header and the menu', async (_, page) => {
+  const document = await renderHtml(await page());
+  for (const nav of ['Primary', 'Mobile']) {
+    expect(document.querySelector(`nav[aria-label="${nav}"] a[href="${travelUrl}"]`), nav).not.toBeNull();
+  }
+});
+
+// One file serves both hosts, so a relative link other than '/' would be broken on one of them.
+it('the 404 page only has links that work on both sites', async () => {
+  const document = await renderHtml(<NotFound />);
+  expect(document.querySelectorAll('h1')).toHaveLength(1);
+  const hrefs = [...document.querySelectorAll('a')].map((link) => link.getAttribute('href'));
+  expect(hrefs.filter((href) => href.startsWith('/')).every((href) => href === '/')).toBe(true);
+  expect(hrefs).toEqual(expect.arrayContaining(['/', siteUrl, travelUrl]));
+  expect(notFoundMetadata.alternates.canonical).toBeNull();
+  expect(notFoundMetadata.robots.index).toBe(false);
 });
 
 it('covers every route in the nav', () => {

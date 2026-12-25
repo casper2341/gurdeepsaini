@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { ClickSound, SoundToggle, ThemeToggle } from '@/components/comic-chrome';
 import { GithubIcon, LinkedinIcon, ResumeIcon } from '@/components/icons';
 import { SiteFooter, SiteSocials } from '@/components/site-chrome';
-import { profile, routes as navItems } from '@/data/profile';
+import { profile, routes as navItems, travelUrl } from '@/data/profile';
 
 export default function PortfolioShell({ children }) {
   const pathname = usePathname();
@@ -40,6 +40,8 @@ export default function PortfolioShell({ children }) {
               {item.label}
             </Link>
           ))}
+          {/* another site, so not in `routes`, which is also the sitemap */}
+          <a href={travelUrl} className="nav-link">Travel →</a>
         </nav>
 
         <div className="nav-actions">
@@ -82,6 +84,10 @@ export default function PortfolioShell({ children }) {
               {item.label}
             </Link>
           ))}
+          <a href={travelUrl} className="drawer-link">
+            <span className="drawer-index">0{navItems.length + 1}</span>
+            Travel →
+          </a>
         </nav>
         <SiteSocials className="drawer-socials" />
       </div>

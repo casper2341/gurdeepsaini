@@ -210,6 +210,8 @@ p { line-height: 1.6; }
   justify-content: space-between;
   width: min(84vw, 340px);
   height: 100dvh;
+  overflow-y: auto; /* six links and the icons don't fit a phone held sideways */
+  gap: 1.5rem;
   padding: 5.5rem 1.6rem 2rem;
   background: var(--paper-2);
   border-left: var(--line) solid var(--ink);
@@ -904,13 +906,31 @@ p { line-height: 1.6; }
 }
 
 /* ============================================================
+   404 (app/not-found.js)
+   ============================================================ */
+.not-found { padding-bottom: clamp(3rem, 8vw, 5rem); }
+.not-found-code {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 26vw, 13rem);
+  line-height: 0.9;
+  color: var(--pop);
+  -webkit-text-stroke: var(--line) var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 7px 7px 0 var(--ink);
+}
+.not-found .hero-cta { justify-content: flex-start; margin-top: 1.6rem; }
+.not-found-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.6rem; }
+.not-found-links .chip:hover { background: var(--pop); color: var(--on-pop); }
+
+/* ============================================================
    RESPONSIVE
    ============================================================ */
-/* The full desktop header (name, five links, four icon buttons, Resume) needs 1054px. It used to fold
+/* The full desktop header (name, six links, four icon buttons, Resume) needs 1162px. It used to fold
    at 860px, so between the two the name wrapped and, below ~970px, the Resume button ran off-screen
    and the page scrolled sideways. Fold just the links into the drawer here; the name and Resume
    button still fit, and go at 860px as before. */
-@media (max-width: 1080px) {
+@media (max-width: 1190px) {
   .nav-desktop { display: none; }
   .menu-toggle { display: flex; }
 }

@@ -7,6 +7,13 @@ export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || 'https://gurdeepsaini.com'
 ).replace(/\/$/, '');
 
+// Canonical travel URL. Override with NEXT_PUBLIC_TRAVEL_URL at build time. It lives here rather than
+// in travel.js because the portfolio's nav links to it from a client component, and importing travel.js
+// there would put every place and its checks in the browser bundle.
+export const travelUrl = (
+  process.env.NEXT_PUBLIC_TRAVEL_URL || 'https://travel.gurdeepsaini.com'
+).replace(/\/$/, '');
+
 // The portfolio's routes, in nav order. PortfolioShell renders these as links and sitemap.js maps
 // them to URLs — one list, so adding a page can't leave it out of the sitemap.
 //
