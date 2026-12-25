@@ -27,7 +27,7 @@ It is a small dependency list doing a lot of work. Five runtime packages — `ne
 | **Boundary data that never ships** | India's district boundaries — 1.8 MB, one file per state — are loaded only by the state pages, one state at a time, behind a `server-only` fence that fails the build if a client component ever imports them. They reach no browser bundle at all. |
 | **Data-driven content** | Adding a job, a project or a whole city guide means appending one object to a data file. Pages, sitemaps, JSON-LD and OG images all derive from it. |
 | **Build-time validation** | The travel data file throws on unknown categories, bad ISO codes, reserved slugs and privacy leaks — a broken build instead of a silently broken page. |
-| **SEO done properly** | Per-route metadata, two independent sitemaps and robots files, `Person` / `BreadcrumbList` / place JSON-LD, and OG images generated as React components at the edge. |
+| **SEO done properly** | Per-route metadata, two independent sitemaps and robots files, `Person` / `BreadcrumbList` / place JSON-LD, and OG images generated as React components at build time. |
 | **Custom pan/zoom** | Drag, pinch and ⌘/Ctrl-scroll on a server-rendered SVG, written against the Pointer Events API. Transforms are written straight to the DOM through refs, so panning never re-renders the geometry. |
 
 ---
@@ -46,7 +46,7 @@ themselves stay on the server and hand finished geometry to the client viewport.
 `topojson-client`, and two Node build scripts that fetch, filter, simplify and quantise the source
 boundaries with `mapshaper`.
 
-**Styling** — ~1,200 lines of hand-written CSS: a comic design system of custom properties, bold
+**Styling** — ~1,300 lines of hand-written CSS: a comic design system of custom properties, bold
 outlines, halftone fields and hard offset shadows, with a full light/dark palette and a pre-hydration
 theme script that kills the first-paint flash.
 
@@ -132,6 +132,7 @@ currently lived in.
 ```
 app/
 ├─ layout.js                 root metadata, Person JSON-LD, pre-hydration theme script
+├─ not-found.js              the 404 page for both sites
 ├─ page.js                   home — hero, impact stats, comic panels, featured work
 ├─ about/ experience/ contact/
 ├─ projects/                 all projects; [slug]/ is a write-up page + OG card per featured one
