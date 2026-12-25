@@ -23,3 +23,11 @@ Thumbs.db
 *.md
 # …except the README, which is the repo's front page on GitHub (the site links to it)
 !README.md
+
+# everything else that stays local: docs, Claude skills and agents (including any non-.md files in them)
+/docs/
+/.claude/skills/
+/.claude/agents/
+
+# test coverage reports
+/coverage/

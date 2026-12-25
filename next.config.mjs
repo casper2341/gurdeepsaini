@@ -45,6 +45,10 @@ const nextConfig = {
   // looking for a workspace root, and the inferred root is then ambiguous.
   turbopack: { root: fileURLToPath(new URL('.', import.meta.url)) },
 
+  // `next dev` would otherwise write an AGENTS.md into the project root on every run.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
+
   // lets `next dev` serve the travel site at travel.localhost:3000 (see proxy.js)
   allowedDevOrigins: ['travel.localhost'],
 

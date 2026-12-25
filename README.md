@@ -167,6 +167,7 @@ app/
    ├─ sitemap.js  robots.txt/route.js
 proxy.js                     host-based rewrite / redirect
 scripts/                     build-world-map.mjs · build-india-map.mjs
+tests/                       Vitest: data, maps, proxy, every page's HTML, share images, components
 ```
 
 ---
@@ -187,6 +188,14 @@ npm run dev
 npm run build    # static generation for every route
 npm start        # serve the production build
 ```
+
+```bash
+npm test             # unit tests (Vitest), a few seconds
+npm run test:watch   # re-run on save
+npm run test:coverage
+```
+
+The tests need Node 22.22+, 24.15+ or 26+, newer than the site itself does.
 
 Override the canonical URLs at build time with `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_TRAVEL_URL`.
 

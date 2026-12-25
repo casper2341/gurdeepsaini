@@ -9,7 +9,7 @@ export default function TravelShell({ active, children }) {
   return (
     <div className="site">
       <ClickSound />
-      <header className="top-nav">
+      <header className="top-nav travel-top">
         <Link href="/" className="brand-mark" aria-label="Travel map">
           <span className="brand-badge">GS</span>
           <span className="brand-name">Travels</span>

@@ -81,42 +81,47 @@ const spotKeys = new Set(['name', 'category', 'area', 'note', 'rating', 'mapUrl'
 const homeRevealingCategories = new Set(['residential', 'stays']);
 // City pages sit at the travel host root, so a slug can't collide with a page that lives there too.
 const reservedSlugs = new Set(['india']);
-for (const place of places) {
-  if (reservedSlugs.has(place.slug)) {
-    throw new Error(`travel.js: '${place.slug}' is a reserved route on the travel site — pick another slug`);
-  }
-  if (!/^\d{3}$/.test(place.countryId)) {
-    throw new Error(`travel.js: ${place.slug} countryId must be ISO numeric like '356', got '${place.countryId}'`);
-  }
-  if (!statusLabels[place.status]) {
-    throw new Error(`travel.js: ${place.slug} has unknown status '${place.status}'`);
-  }
-  // The sitemap reads this as lastmod; a missing one would silently become an Invalid Date.
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(place.updated ?? '') || Number.isNaN(Date.parse(place.updated))) {
-    throw new Error(`travel.js: ${place.slug} needs an 'updated' date as YYYY-MM-DD, got '${place.updated}'`);
-  }
-  const isCurrentHome = place.status === 'lived' && !place.until;
-  for (const spot of place.spots) {
-    for (const key of Object.keys(spot)) {
-      if (!spotKeys.has(key)) {
+// A function rather than a bare loop so tests/travel.test.js can hand it bad data and prove each guard
+// still throws.
+export function validatePlaces(list) {
+  for (const place of list) {
+    if (reservedSlugs.has(place.slug)) {
+      throw new Error(`travel.js: '${place.slug}' is a reserved route on the travel site — pick another slug`);
+    }
+    if (!/^\d{3}$/.test(place.countryId)) {
+      throw new Error(`travel.js: ${place.slug} countryId must be ISO numeric like '356', got '${place.countryId}'`);
+    }
+    if (!statusLabels[place.status]) {
+      throw new Error(`travel.js: ${place.slug} has unknown status '${place.status}'`);
+    }
+    // The sitemap reads this as lastmod; a missing one would silently become an Invalid Date.
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(place.updated ?? '') || Number.isNaN(Date.parse(place.updated))) {
+      throw new Error(`travel.js: ${place.slug} needs an 'updated' date as YYYY-MM-DD, got '${place.updated}'`);
+    }
+    const isCurrentHome = place.status === 'lived' && !place.until;
+    for (const spot of place.spots) {
+      for (const key of Object.keys(spot)) {
+        if (!spotKeys.has(key)) {
+          throw new Error(
+            `travel.js: ${place.slug} → ${spot.name} has unknown field '${key}' — known fields are ${[...spotKeys].join(', ')}`,
+          );
+        }
+      }
+      if (!categoryIds.has(spot.category)) {
+        throw new Error(`travel.js: ${place.slug} → ${spot.name} has unknown category '${spot.category}'`);
+      }
+      if (spot.tags != null && (!Array.isArray(spot.tags) || spot.tags.some((tag) => typeof tag !== 'string'))) {
+        throw new Error(`travel.js: ${place.slug} → ${spot.name} has a 'tags' that isn't an array of strings`);
+      }
+      if (isCurrentHome && homeRevealingCategories.has(spot.category)) {
         throw new Error(
-          `travel.js: ${place.slug} → ${spot.name} has unknown field '${key}' — known fields are ${[...spotKeys].join(', ')}`,
+          `travel.js: ${place.slug} → ${spot.name} uses '${spot.category}', which isn't allowed for your current home city`,
         );
       }
     }
-    if (!categoryIds.has(spot.category)) {
-      throw new Error(`travel.js: ${place.slug} → ${spot.name} has unknown category '${spot.category}'`);
-    }
-    if (spot.tags != null && (!Array.isArray(spot.tags) || spot.tags.some((tag) => typeof tag !== 'string'))) {
-      throw new Error(`travel.js: ${place.slug} → ${spot.name} has a 'tags' that isn't an array of strings`);
-    }
-    if (isCurrentHome && homeRevealingCategories.has(spot.category)) {
-      throw new Error(
-        `travel.js: ${place.slug} → ${spot.name} uses '${spot.category}', which isn't allowed for your current home city`,
-      );
-    }
   }
 }
+validatePlaces(places);
 
 const placeBySlug = new Map(places.map((place) => [place.slug, place]));
 export const getPlace = (slug) => placeBySlug.get(slug);
@@ -168,7 +173,10 @@ export function statusLine(place) {
 // One shape for every travel page's metadata. The four routes each hand-built this, which is ~15
 // lines apiece and one forgotten `canonical` away from a duplicate-content problem. `path` is
 // host-relative ('/', '/india', '/bengaluru') — the travel layout's metadataBase resolves it.
-export function travelMetadata({ title, description, path }) {
+//
+// `image` is for pages with no opengraph-image.js beside them. Setting `openGraph` at all drops the
+// parent's share image, so without it such a page is shared with no picture.
+export function travelMetadata({ title, description, path, image }) {
   return {
     title,
     description,
@@ -180,6 +188,7 @@ export function travelMetadata({ title, description, path }) {
       siteName: travelSiteName,
       title,
       description,
+      ...(image && { images: [image] }),
     },
     twitter: { card: 'summary_large_image', title, description, creator: profile.twitter },
   };

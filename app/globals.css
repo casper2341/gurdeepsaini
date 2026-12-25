@@ -944,6 +944,7 @@ p { line-height: 1.6; }
    TRAVEL — travel.gurdeepsaini.com (app/travel/*)
    ============================================================ */
 .travel-nav { display: flex; gap: 0.3rem; }
+.travel-nav .nav-link { white-space: nowrap; }
 .footer-role a { text-decoration: underline; text-underline-offset: 3px; }
 
 .travel-hero { padding-bottom: clamp(1.5rem, 4vw, 2.2rem); }
@@ -1278,6 +1279,14 @@ a.region-link:focus-visible { background: var(--pop); box-shadow: var(--shadow-s
   .map-controls { left: 0.5rem; bottom: 0.5rem; grid-auto-flow: column; gap: 0.35rem; }
   .map-control { width: 2.1rem; height: 2.1rem; border-width: 2px; box-shadow: 3px 3px 0 var(--ink); }
   .map-control svg { width: 0.95rem; height: 0.95rem; }
+}
+
+/* The logo, four links and two buttons need more than a phone's width in one row, which made every
+   travel page scroll sideways. Give the links a row of their own. */
+@media (max-width: 480px) {
+  .travel-top { flex-wrap: wrap; row-gap: 0.5rem; }
+  .travel-nav { order: 1; width: 100%; justify-content: space-between; }
+  .spot-filter { top: 6.4rem; } /* clears the taller header */
 }
 
 @media (prefers-reduced-motion: reduce) {

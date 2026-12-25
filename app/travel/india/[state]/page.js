@@ -5,6 +5,7 @@ import StateMap from '@/components/travel/state-map';
 import Reveal from '@/components/reveal';
 import JsonLd from '@/components/json-ld';
 import { ArrowIcon } from '@/components/icons';
+import { alt, contentType, size } from '@/travel/india/opengraph-image';
 import { getState, states } from '@/lib/india';
 import { districtCount, districtsWithPlaces, getStateMap } from '@/lib/india-districts';
 import { placesInState } from '@/lib/india-places';
@@ -12,6 +13,9 @@ import { plural, statusLine, travelMetadata, travelUrl } from '@/data/travel';
 import { profile } from '@/data/profile';
 
 export const dynamicParams = false;
+
+// Every state shares the India map's card; 36 of their own would be near-identical.
+const image = { url: '/india/opengraph-image', alt, type: contentType, ...size };
 
 const named = states.filter((state) => state.id);
 
@@ -37,6 +41,7 @@ export async function generateMetadata({ params }) {
     title: `${state.name}, India`,
     description: describe(state, districtCount(state.id), placesInState(state.id)),
     path: `/india/${state.slug}`,
+    image,
   });
 }
 
